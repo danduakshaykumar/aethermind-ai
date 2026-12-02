@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <title>AetherMind AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="background-glow"></div>
+
+  <header class="navbar">
+    <a class="logo" href="#">✦ AetherMind<span> AI</span></a>
+    <button id="themeBtn" class="theme-btn">◐</button>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <p class="eyebrow">✦ YOUR INTELLIGENCE, REIMAGINED</p>
+      <h1>Think Beyond.<br><span>See Beyond.</span></h1>
+      <p class="subtitle">
+        One intelligent space for vision, voice, reading and productivity.
+      </p>
+
+      <div class="orb-container">
+        <div class="orb">
+          <div class="orb-core">✦</div>
+        </div>
+        <p class="orb-caption">AETHERMIND CORE</p>
+      </div>
+
+      <p class="status"><span></span> YOUR AI SPACE IS READY</p>
+    </section>
+
+    <section class="dashboard">
+      <h2>Explore your intelligence</h2>
+      <p class="section-description">Choose a tool to get started.</p>
+
+      <div class="tools-grid">
+
+        <article class="tool-card">
+          <div class="tool-icon">👁️</div>
+          <h3>AI Vision</h3>
+          <p>Select an image and preview it.</p>
+          <input type="file" id="imageInput" accept="image/*" hidden>
+          <button onclick="document.getElementById('imageInput').click()">
+            Upload Image
+          </button>
+          <img id="imagePreview" alt="Selected image preview" hidden>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">🎙️</div>
+          <h3>Voice Assistant</h3>
+          <p>Speak and hear your browser read text.</p>
+          <button id="speakBtn">Speak Hello</button>
+          <button id="listenBtn" class="secondary-btn">Start Listening</button>
+          <p id="voiceResult" class="result">Your voice result appears here.</p>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">📖</div>
+          <h3>Smart Reader</h3>
+          <p>Extract text from an image using OCR.</p>
+          <input type="file" id="ocrInput" accept="image/*" hidden>
+          <button onclick="document.getElementById('ocrInput').click()">
+            Choose Image
+          </button>
+          <p id="ocrStatus" class="result">OCR result will appear here.</p>
+        </article>
+
+        <article class="tool-card">
+          <div class="tool-icon">⚡</div>
+          <h3>Smart Tasks</h3>
+          <p>Organize your everyday activities.</p>
+          <div class="task-entry">
+            <input id="taskInput" type="text" placeholder="Enter a task...">
+            <button id="addTaskBtn">+</button>
+          </div>
+          <ul id="taskList"></ul>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>✦ AetherMind AI</p>
+      <p>Think Beyond. See Beyond. Do More.</p>
+      <small>Built with curiosity and creativity.</small>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
