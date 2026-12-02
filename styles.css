@@ -1,0 +1,353 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080b18;
+  --card: rgba(19, 25, 49, 0.78);
+  --text: #f4f5ff;
+  --muted: #a0a8c5;
+  --blue: #55c8ff;
+  --purple: #a78bfa;
+  --border: rgba(145, 160, 255, 0.18);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+.background-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(91, 73, 255, 0.17), transparent 70%);
+  top: -250px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.navbar {
+  height: 75px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  color: white;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.theme-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 22px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 10px 65px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 75px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -4px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #55c8ff, #a78bfa, #ed8cff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  max-width: 520px;
+  margin: 22px auto;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.orb-container {
+  margin: 45px auto 25px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.orb {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #c7f0ff, #587cff 30%, #5627c9 60%, #11152d 75%);
+  box-shadow:
+    0 0 35px #5d75ff,
+    0 0 90px rgba(115, 73, 255, 0.5),
+    inset -15px -20px 35px rgba(0, 0, 0, 0.5);
+  animation: float 4s ease-in-out infinite;
+  position: relative;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid rgba(116, 190, 255, 0.5);
+  border-radius: 50%;
+  transform: rotateX(65deg);
+}
+
+.orb-core {
+  font-size: 48px;
+  color: white;
+  text-shadow: 0 0 20px white;
+}
+
+.orb-caption {
+  margin-top: 28px;
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #a6b2d5;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.status span {
+  width: 8px;
+  height: 8px;
+  background: #47ffb0;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #47ffb0;
+}
+
+.dashboard {
+  padding: 45px 0 80px;
+}
+
+.dashboard h2 {
+  font-size: 27px;
+  letter-spacing: -1px;
+}
+
+.section-description {
+  color: var(--muted);
+  margin: 10px 0 28px;
+  font-size: 14px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.tool-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(20px);
+  transition: 0.3s ease;
+  min-width: 0;
+}
+
+.tool-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(85, 200, 255, 0.55);
+  box-shadow: 0 15px 40px rgba(51, 81, 200, 0.13);
+}
+
+.tool-icon {
+  font-size: 29px;
+  margin-bottom: 17px;
+}
+
+.tool-card h3 {
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.tool-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 17px;
+}
+
+button {
+  background: linear-gradient(100deg, #397dff, #8758ed);
+  border: none;
+  color: white;
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background: rgba(125, 143, 255, 0.15);
+  border: 1px solid var(--border);
+  margin-left: 5px;
+}
+
+.result {
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+#imagePreview {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+#imagePreview[hidden] {
+  display: none;
+}
+
+.task-entry {
+  display: flex;
+  gap: 8px;
+}
+
+.task-entry input {
+  width: 100%;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px;
+  color: white;
+  outline: none;
+}
+
+#taskList {
+  list-style: none;
+  margin-top: 15px;
+}
+
+#taskList li {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+#taskList li button {
+  padding: 5px 9px;
+  background: #b84a68;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 35px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer p:first-child {
+  color: var(--blue);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .hero {
+    padding-top: 65px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard h2 {
+    font-size: 23px;
+  }
+
+  .secondary-btn {
+    margin: 10px 0 0;
+  }
+}
